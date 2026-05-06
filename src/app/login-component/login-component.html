@@ -1,0 +1,23 @@
+<h3>Login Form</h3>
+<form>
+    <table>
+        <tbody>
+             <tr>
+                <td>Username:</td>
+                <td><input type="text" [(ngModel)]="username" name="Username"/></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="password"[(ngModel)]="password" name="password"/>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="button" value="Login" (click)="login()"/>
+                </td>
+            </tr>
+            <tr colspan="2">
+                  {{errMsg}}
+            </tr>
+        </tbody>
+    </table>
+</form>

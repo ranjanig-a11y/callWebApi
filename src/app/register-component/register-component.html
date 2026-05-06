@@ -1,0 +1,40 @@
+<h3>Register Form</h3>
+<form>
+    <table>
+        <tbody>
+            <tr>
+                <td>Username: </td>
+                <td><input type="text" [(ngModel)]="user.userName" name="userName" /></td>
+            </tr>
+            <tr>
+                <td>Password: </td>
+                <td><input type="password" [(ngModel)]="user.password" name="password" /></td>
+            </tr>
+            <tr>
+                <td>Confirm Password: </td>
+                <td><input type="password" [(ngModel)]="confirmPassword" name="confirmPassword"/> </td>
+            </tr>
+            <tr>
+                <td>Role: </td>
+                <td><select [(ngModel)]="user.roleId" name="roleId">
+                      @for (role of roles; track role) {
+                        @if (role.roleName != 'Admin') {
+                            <option value="{{role.roleId}}">{{role.roleName}}</option>
+                        }
+                      }
+                    </select>
+                </td>
+            </tr>
+            <tr style="align-items: center;">
+                <td colspan="2">
+                    <input type="button" value="Register" (click)="register()" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    {{errMsg}}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>

@@ -1,0 +1,27 @@
+<h3>Employee Form</h3>
+<form>
+  Emp Id: <input type="number" id="txtEId" [(ngModel)]="emp.empId" name="empId" />
+  <input type="button" value="Show" (click)="showEmployee()" /> <br />
+  Name: <input type="text" id="txtEName" [(ngModel)]="emp.empName" name="empName" /> <br />
+  Salary: <input type="number" id="txtSal" [(ngModel)]="emp.salary" name="salary" /> <br />
+  DeptNo: <input type="number" id="txtDNo" [(ngModel)]="emp.deptNo" name="deptNo" /> <br />
+
+  <input type="button" value="Save" (click)="saveEmployee()" class="btn btn-success" />
+  <input type="button" value="New" (click)="newEmployee()" class="btn btn-primary" />
+  <input type="button" value="Update" (click)="updateEmployee()" class="btn btn-warning" />
+  <input type="button" value="Delete" (click)="deleteEmployee()" class="btn btn-danger" />
+</form>
+<div style="color: red;">{{errMsg}}</div>
+<h3>List of Employees</h3>
+<table border="1" class="table table-striped">
+  <thead>
+    <tr>
+      <th>Emp ID</th> <th>Name</th> <th>Salary</th> <th>Dept No</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let empl of emps">
+      <td>{{empl.empId}}</td> <td>{{empl.empName}}</td> <td>{{empl.salary}}</td> <td>{{empl.deptNo}}</td>
+    </tr>
+  </tbody>
+</table>
